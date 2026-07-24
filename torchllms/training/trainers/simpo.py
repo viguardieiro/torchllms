@@ -38,11 +38,8 @@ def format_and_tokenize(
     tokenizer: PreTrainedTokenizer,
     template_config: tokenization.TemplateConfig,
 ):
-    conversation = tokenization.Conversation(
-        messages=example["chosen"], tools=example.get("tools", None)
-    )
     input_ids, role_ids = tokenization.tokenize_conversation(
-        conversation, tokenizer, template_config
+        example["chosen"], tokenizer, template_config
     )
     input_ids_t = torch.as_tensor(input_ids, dtype=torch.int64)
     role_ids_t = torch.as_tensor(role_ids, dtype=torch.int64)
@@ -53,11 +50,8 @@ def format_and_tokenize(
     example["role_ids"] = role_ids
     example["labels"] = labels_t.tolist()[1:] + [data.IGNORE_ID]
 
-    rejected = tokenization.Conversation(
-        messages=example["rejected"], tools=example.get("tools", None)
-    )
     rejected_ids, rejected_role_ids = tokenization.tokenize_conversation(
-        rejected, tokenizer, template_config
+        example["rejected"], tokenizer, template_config
     )
     rejected_ids_t = torch.as_tensor(rejected_ids, dtype=torch.int64)
     rejected_role_ids_t = torch.as_tensor(rejected_role_ids, dtype=torch.int64)

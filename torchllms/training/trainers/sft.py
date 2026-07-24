@@ -24,11 +24,8 @@ def format_and_tokenize(
     tokenizer: PreTrainedTokenizer,
     template_config: tokenization.TemplateConfig,
 ):
-    conversation = tokenization.Conversation(
-        messages=example["messages"], tools=example.get("tools", None)
-    )
     input_ids, role_ids = tokenization.tokenize_conversation(
-        conversation, tokenizer, template_config
+        example["messages"], tokenizer, template_config
     )
     input_ids_t = torch.as_tensor(input_ids, dtype=torch.int64)
     role_ids_t = torch.as_tensor(role_ids, dtype=torch.int64)
