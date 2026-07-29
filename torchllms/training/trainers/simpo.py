@@ -178,6 +178,7 @@ def main():
         template_config = tokenization.TemplateConfig(**yaml.safe_load(file))
 
     if args.output_dir is not None:
+        args.output_dir.mkdir(parents=True, exist_ok=True)
         config_path_json = config_path.with_suffix(".json")
         target_path = args.output_dir / "tokenizer_config.json"
         shutil.copy(str(config_path_json.resolve()), str(target_path.resolve()))
